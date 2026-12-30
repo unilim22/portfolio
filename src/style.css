@@ -106,13 +106,105 @@ a:focus-visible {
     outline-offset: 4px;
 }
 
+.nav-toggle {
+    display: none;
+}
+
+section[id] {
+    scroll-margin-top: 64px;
+}
+
+/* Touch screens keep :hover "stuck" after a tap, so turn the card effect off */
+@media (hover: none) {
+    .project-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .project-card:hover img {
+        transform: none;
+    }
+}
+
+/* Selectors are prefixed so they win over Tailwind's utility classes,
+   which are injected after this file */
 @media (max-width: 640px) {
-    .nav-links {
+    .nav-shell .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        margin: -8px -10px -8px 0;
+    }
+
+    .nav-toggle .icon-close,
+    .nav-toggle[aria-expanded="true"] .icon-open {
         display: none;
     }
 
-    .hero-title {
-        font-size: clamp(3.8rem, 17vw, 5.6rem);
-        line-height: .89;
+    .nav-toggle[aria-expanded="true"] .icon-close {
+        display: block;
+    }
+
+    .nav-shell .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 4px 20px 12px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .nav-shell .nav-links.is-open {
+        display: flex;
+    }
+
+    .nav-shell .nav-links a {
+        padding: 14px 0;
+    }
+
+    .nav-shell .nav-links a + a {
+        border-top: 1px solid var(--line);
+    }
+
+    .portfolio-shell main section > div {
+        padding-top: 56px;
+        padding-bottom: 56px;
+    }
+
+    #project-modal {
+        padding: 12px;
+    }
+
+    #project-modal > div {
+        padding: 20px;
+        max-height: 88vh;
+        max-height: 88dvh;
+    }
+
+    #project-modal .project-detail .eyebrow {
+        margin-bottom: 16px;
+        padding-right: 48px;
+    }
+
+    /* Stay on screen while a long screenshot is scrolled */
+    #project-modal #modal-close {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: #fff;
+        color: var(--ink);
     }
 }

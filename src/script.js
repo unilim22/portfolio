@@ -1,5 +1,22 @@
 document.addEventListener("DOMContentLoaded", () => {
     lucide.createIcons();
+
+    const navToggle = document.getElementById("nav-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    function setMenu(open) {
+        navLinks.classList.toggle("is-open", open);
+        navToggle.setAttribute("aria-expanded", String(open));
+    }
+
+    navToggle.addEventListener("click", () => setMenu(!navLinks.classList.contains("is-open")));
+    navLinks.addEventListener("click", (event) => {
+        if (event.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("click", (event) => {
+        if (!event.target.closest(".nav-shell")) setMenu(false);
+    });
+
     const modal = document.getElementById("project-modal");
     const closeButton = document.getElementById("modal-close");
     const details = document.querySelectorAll(".project-detail");
