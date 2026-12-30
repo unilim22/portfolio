@@ -1,0 +1,118 @@
+:root {
+    --ink: #111111;
+    --paper: #f5f5f3;
+    --muted: #626262;
+    --line: #d2d2d2;
+    --soft: #e8e8e8;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    color: var(--ink);
+    overflow-x: hidden;
+}
+
+.display-font {
+    font-family: "Fraunces", serif;
+}
+
+.portfolio-shell {
+    width: 100%;
+    background: var(--paper);
+}
+
+.nav-shell {
+    background: rgba(245, 245, 243, .94);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+}
+
+.hero-grid {
+    background-image: linear-gradient(rgba(17, 17, 17, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 17, 17, .07) 1px, transparent 1px);
+    background-size: 38px 38px;
+}
+
+.eyebrow {
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    font-size: .72rem;
+    font-weight: 700;
+}
+
+.project-card {
+    border: 1px solid var(--line);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 7px 8px 0 #111;
+}
+
+.project-card img {
+    filter: grayscale(1);
+    transition: transform .55s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.05);
+}
+
+.skill-pill {
+    border: 1px solid var(--ink);
+}
+
+.process-number {
+    -webkit-text-stroke: 1px var(--ink);
+    color: transparent;
+}
+
+.modal-backdrop {
+    background: rgba(0, 0, 0, .72);
+    backdrop-filter: blur(7px);
+}
+
+.reveal {
+    animation: reveal .7s both;
+}
+
+.reveal-delay {
+    animation: reveal .7s .15s both;
+}
+
+.reveal-delay-2 {
+    animation: reveal .7s .28s both;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #111;
+    outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: clamp(3.8rem, 17vw, 5.6rem);
+        line-height: .89;
+    }
+}
